@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أثر العطاء — متوسطة التحفيظ الثانية بأبها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-overlay-1: rgba(13, 33, 24, 0.56);
+      --bg-overlay-2: rgba(16, 40, 29, 0.62);
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --text-main: #132a1e;
+      --text-muted: #3d5a4b;
+      --accent-green: #1e6b47;
+      --accent-green-dark: #144d32;
+      --accent-gold: #b6832b;
+      --accent-gold-soft: rgba(182, 131, 43, 0.14);
+      --accent-green-soft: rgba(30, 107, 71, 0.12);
+      --shadow-soft: 0 18px 45px rgba(8, 24, 17, 0.22);
+      --shadow-card: 0 10px 28px rgba(8, 24, 17, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.75;
+      position: relative;
+      overflow-x: hidden;
+      background-color: #10281d;
+    }
+
+    /* الخلفية الطبيعية المتغيرة بسلاسة */
+    .nature-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: opacity 0.85s ease, transform 1.4s ease;
+      transform: scale(1.03);
+    }
+
+    .nature-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 236, 194, 0.22), transparent 45%),
+        linear-gradient(180deg, rgba(11, 29, 21, 0.58) 0%, rgba(15, 38, 28, 0.68) 55%, rgba(10, 25, 18, 0.78) 100%);
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 32px 0 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* الشريط العلوي التعريفي */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 14px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent-green-dark);
+    }
+
+    .school-badge span.leaf-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-gold));
+      display: inline-block;
+    }
+
+    .credits-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .credit-chip {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(30, 107, 71, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* القسم الرئيسي الترحيبي */
+    .hero-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(26px, 4.5vw, 48px);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--accent-gold-soft);
+      color: #7c5512;
+      border: 1px solid rgba(182, 131, 43, 0.28);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-slogan {
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      font-size: 1.04rem;
+      color: var(--text-main);
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(30, 107, 71, 0.14);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    /* شبكة بطاقات المبادرات الأربع */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-heading p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.96rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .initiatives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .initiative-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      text-align: right;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-main);
+    }
+
+    .initiative-card:hover {
+      transform: translateY(-5px);
+      background: var(--glass-strong);
+      border-color: rgba(255, 255, 255, 0.92);
+    }
+
+    .initiative-card.active {
+      background: var(--glass-strong);
+      border-color: var(--accent-green);
+      box-shadow: 0 16px 36px rgba(10, 32, 22, 0.28), 0 0 0 4px rgba(30, 107, 71, 0.18);
+      transform: translateY(-4px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: var(--accent-green-soft);
+      border: 1px solid rgba(30, 107, 71, 0.18);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      color: #7c5512;
+    }
+
+    .initiative-card h3 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+
+    .initiative-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-top: 4px;
+    }
+
+    /* لوحة تفاصيل المبادرة المختارة */
+    .details-panel {
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 4vw, 40px);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 28px;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(30, 107, 71, 0.15);
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .panel-badge-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(30, 107, 71, 0.16), rgba(182, 131, 43, 0.18));
+      border: 1px solid rgba(30, 107, 71, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 1.85rem;
+    }
+
+    .panel-title-wrap h2 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+
+    .panel-title-wrap .scene-caption {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .switcher-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(30, 107, 71, 0.25);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--accent-green-dark);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(30, 107, 71, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .info-box.importance-box {
+      background: linear-gradient(135deg, rgba(30, 107, 71, 0.09), rgba(182, 131, 43, 0.09));
+      border-color: rgba(182, 131, 43, 0.3);
+    }
+
+    .info-box h3 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box p {
+      font-size: 0.97rem;
+      color: var(--text-main);
+    }
+
+    .two-col-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .list-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(30, 107, 71, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .list-card h3 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      margin-bottom: 14px;
+    }
+
+    .instruction-list {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .instruction-list li {
+      counter-increment: step-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .instruction-list li::before {
+      content: counter(step-counter);
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tips-list li {
+      position: relative;
+      padding-right: 22px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .tips-list li::before {
+      content: "✦";
+      position: absolute;
+      right: 0;
+      top: 1px;
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    /* قسم الكتاب المقترح الخاص بمبادرة كتاب ينتقل */
+    .book-spotlight {
+      background: linear-gradient(135deg, rgba(255, 252, 244, 0.94), rgba(238, 248, 242, 0.94));
+      border: 1.5px solid rgba(182, 131, 43, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 8px;
+    }
+
+    .book-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .book-header h3 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+
+    .book-author {
+      background: var(--accent-gold-soft);
+      color: #7c5512;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .book-item {
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      border: 1px solid rgba(30, 107, 71, 0.12);
+    }
+
+    .book-item strong {
+      display: block;
+      color: var(--accent-green-dark);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .book-item p {
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    /* تذييل الصفحة */
+    .footer-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 20px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .back-top-btn {
+      background: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .back-top-btn:hover {
+      background: var(--accent-green-dark);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 18px 0 44px;
+      }
+      .top-bar,
+      .hero-card,
+      .details-panel,
+      .footer-card {
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="natureBackdrop" class="nature-backdrop" aria-hidden="true"></div>
+
+  <main class="container" id="top">
+    <header class="top-bar">
+      <div class="school-badge">
+        <span class="leaf-dot"></span>
+        <span>متوسطة التحفيظ الثانية بأبها</span>
+      </div>
+      <div class="credits-inline">
+        <span class="credit-chip">إعداد الطالبة: ريتان ماجد آل عايض (٢/١ متوسط)</span>
+        <span class="credit-chip">إشراف: أ. نوال القحطاني</span>
+        <span class="credit-chip">مديرة المدرسة: أ. عايشه طارش</span>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-kicker">دليل إرشادي تفاعلي للمبادرات التطوعية</div>
+      <h1 class="hero-title">أثر العطاء</h1>
+      <div class="hero-slogan">مبادرات صغيرة ... وأثر يستمر</div>
+      <p class="hero-desc">
+        مرحبًا بكِ في رحلة العطاء؛ أربع مبادرات مدرسية هادئة وملهمة لتعزيز ثقافة التطوع، وترسيخ المسؤولية المجتمعية، وحماية البيئة المدرسية. اختاري إحدى البطاقات لاستعراض أهمية المبادرة وتعليمات تنفيذها خطوة بخطوة.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-box">
+          <span class="meta-label">المدرسة</span>
+          <span class="meta-value">متوسطة التحفيظ الثانية بأبها</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">الطالبة المنفذة</span>
+          <span class="meta-value">ريتان ماجد آل عايض — الصف ٢/١ متوسط</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">المشرفة على المبادرة</span>
+          <span class="meta-value">الأستاذة نوال القحطاني</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">مديرة المدرسة</span>
+          <span class="meta-value">أ/ عايشه طارش</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="initiativesHeading">
+      <div class="section-heading">
+        <h2 id="initiativesHeading">اختاري مبادرة لعرض أهميتها وتعليماتها</h2>
+        <p>تتغير الخلفية الطبيعية تلقائيًا لتعكس روح كل مبادرة</p>
+      </div>
+
+      <div class="initiatives-grid" id="initiativesGrid"></div>
+    </section>
+
+    <section class="details-panel" id="detailsPanel" aria-live="polite">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <div class="panel-badge-icon" id="panelIcon">📚</div>
+          <div>
+            <h2 id="panelTitle">كتاب ينتقل</h2>
+            <div class="scene-caption" id="panelScene">خلفية طبيعية: غابات السودة ومرتفعات أبها الخضراء</div>
+          </div>
+        </div>
+        <div class="switcher-pills" id="switcherPills"></div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="info-box">
+          <h3>💡 فكرة النشاط</h3>
+          <p id="panelIdea"></p>
+        </div>
+        <div class="info-box">
+          <h3>🎯 الهدف التربوي</h3>
+          <p id="panelGoal"></p>
+        </div>
+        <div class="info-box importance-box">
+          <h3>🌟 أهمية المبادرة</h3>
+          <p id="panelImportance"></p>
+        </div>
+      </div>
+
+      <div class="two-col-sections">
+        <div class="list-card">
+          <h3>📋 تعليمات وخطوات التنفيذ</h3>
+          <ol class="instruction-list" id="panelInstructions"></ol>
+        </div>
+
+        <div class="list-card">
+          <h3>🌿 إرشادات وقيم المشاركة</h3>
+          <ul class="tips-list" id="panelTips"></ul>
+        </div>
+      </div>
+
+      <div class="book-spotlight" id="bookSpotlight"></div>
+    </section>
+
+    <footer class="footer-card">
+      <div>
+        <strong>أثر العطاء</strong> — متوسطة التحفيظ الثانية بأبها • إعداد الطالبة ريتان ماجد آل عايض (٢/١ متوسط) • إشراف أ. نوال القحطاني • مديرة المدرسة أ/ عايشه طارش
+      </div>
+      <button type="button" class="back-top-btn" id="backToTopBtn">العودة إلى أعلى الصفحة ↑</button>
+    </footer>
+  </main>
+
+  <script>
+    const initiatives = [
+      {
+        id: "book-moves",
+        icon: "📚",
+        tag: "القراءة والمعرفة",
+        title: "كتاب ينتقل",
+        shortDesc: "تبادل الكتب النافعة بين الطالبات لإحياء عادة القراءة ومشاركة الفائدة.",
+        sceneName: "خلفية طبيعية: وادي ضباب وأشجار العرعر الهادئة في أبها",
+        bgImage: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80",
+        idea: "تبادل الكتب المناسبة بين الطالبات لإحياء ثقافة القراءة وإعادة الاستخدام داخل البيئة المدرسية.",
+        goal: "تعزيز شغف القراءة، والمحافظة على الموارد المعرفية، ونشر الفائدة بين الطالبات.",
+        importance: "تمنح القراءة المتبادلة كل طالبة فرصة لاكتشاف أفكار جديدة بتكلفة صفرية، وتبني حوارًا معرفيًا راقيًا بين الزميلات، وتحوّل الكتاب من مجرد صفحة مقروءة إلى تجربة يتشاركها الجميع.",
+        instructions: [
+          "اختاري كتابًا مناسبًا للمرحلة العمرية والبيئة المدرسية ويكون بحالة نظيفة وجيدة.",
+          "اكتبي بطاقة تعريفية مختصرة تضم عنوان الكتاب وأبرز فكرة أو فائدة استوقفتكِ فيه.",
+          "سلّمي الكتاب إلى ركن التبادل المخصص بإشراف المدرسة في الموعد المحدد.",
+          "اختاري كتابًا متاحًا من الركن، واقرئيه بتأنٍّ، ثم شاركي زملاءكِ أو مشرفتكِ ما تعلمته."
+        ],
+        tips: [
+          "احرصي على انتقاء محتوى هادف ومناسب يثري الوعي والسلوك الإيجابي.",
+          "حافظي على سلامة أوراق الكتاب وغلافه ليبقى صالحًا لعدة قارئات.",
+          "دوّني ملاحظاتكِ بأسلوب مختصر ومشجّع لزميلتكِ القادمة."
+        ],
+        bookSection: {
+          title: "📖 كتاب مقترح للقراءة والتبادل: العادات السبع للمراهقين الأكثر فعالية",
+          author: "شون كوفي • تطوير الذات وعلم النفس",
+          summary: "كتاب يركّز على تنمية المهارات الشخصية لدى المراهقين، وبناء العادات الإيجابية، وفهم الذات، وتحسين العلاقات مع الأسرة والأصدقاء.",
+          whyRead: "يساعد على تعزيز الثقة بالنفس، وتنظيم الوقت، وتحديد الأهداف بوضوح، وممارسة التواصل الإيجابي في الحياة اليومية.",
+          challenge: "اختاري عادة إيجابية واحدة من الكتاب، واكتبي كيف ستطبقينها في يومكِ الدراسي، ثم شاركي الكتاب مع زميلة لتتبادلا الفائدة."
+        }
+      },
+      {
+        id: "our-garden",
+        icon: "🌱",
+        tag: "البيئة الخضراء",
+        title: "حديقتنا أجمل",
+        shortDesc: "العناية بالمساحات الخضراء في المدرسة وتعزيز روح الفريق والاهتمام بالنبات.",
+        sceneName: "خلفية طبيعية: حدائق ومروج خضراء غناء تحت ضوء الصباح",
+        bgImage: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80",
+        idea: "العناية بالمساحات الخضراء والأحواض النباتية في المدرسة بروح تعاونية منظمة.",
+        goal: "تعزيز المسؤولية البيئية، وترسيخ العمل الجماعي، وإضفاء الجمال والبهجة على ساحة المدرسة.",
+        importance: "تُعد المساحات الخضراء رئة المدرسة ومصدرًا للهدوء النفسي والصفاء الذهني، والعناية بها تغرس في النفس قيمة الاستمرارية؛ فالنبتة الصغيرة تكبر بالرعاية المنتظمة تمامًا كالأثر الطيب.",
+        instructions: [
+          "حدّدي المساحة أو الأحواض النباتية المناسبة بالتنسيق المباشر مع إدارة المدرسة والمشرفة.",
+          "تولّي ريّ النباتات والعناية بها في الأوقات المناسبة وبكميات متوازنة بإشراف المعلمة.",
+          "تابعي نمو النباتات أسبوعيًا وأزيلي الأوراق الجافة أو الأعشاب الضارة بحذر.",
+          "حافظي على نظافة الممرات المحيطة بالحوض النباتي واتركيه مرتبًا بعد كل جولة."
+        ],
+        tips: [
+          "تجنّبي الإسراف في الري أو إلحاق الضرر بالجذور والسيقان أثناء التنظيف.",
+          "تعاوني مع زميلاتكِ لتوزيع المهام اليومية بروح الفريق والالتزام.",
+          "اجعلي رعاية النبات عادة مستمرة لا تقتصر على يوم واحد."
+        ],
+        bookSection: null
+      },
+      {
+        id: "ataa-box",
+        icon: "🎁",
+        tag: "التكافل والعطاء",
+        title: "صندوق عطاء",
+        shortDesc: "جمع مواد نافعة ونظيفة وفق احتياج المدرسة وتنظيمها بعناية وتقدير.",
+        sceneName: "خلفية طبيعية: أشجار صنوبر ونسائم جبلية هادئة في عسير",
+        bgImage: "https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1920&q=80",
+        idea: "جمع مواد نافعة ونظيفة وتنظيمها وفق الاحتياجات التي تحددها المدرسة بإشراف تربوي.",
+        goal: "تعزيز قيم التكافل والتراحم، وترسيخ ثقافة البذل المنظم في المجتمع المدرسي.",
+        importance: "يعكس صندوق العطاء روح التكاتف الحقيقي حين تتحول المساهمات البسيطة إلى دعم عملي ملموس، مع الحفاظ الكامل على كرامة المستفيدين وخصوصيتهم باحترام واحترافية.",
+        instructions: [
+          "تأكدي من قائمة المواد المقبولة والمطلوبة بالتنسيق مع المدرسة قبل البدء بالجمع.",
+          "اختاري مواد نظيفة وسليمة وصالحة للاستخدام الفوري دون أي تلف.",
+          "رتّبي المساهمات وصنّفيها بدقة داخل الصندوق لتسهيل فرزها واستلامها.",
+          "سلّمي الصندوق إلى الجهة المعتمدة بإشراف المدرسة مع الالتزام التام بعدم إظهار أي بيانات تخص المستفيدين."
+        ],
+        tips: [
+          "اجعلي العطاء مقرونًا بالاحترام والستر وحفظ الخصوصية في كل خطوة.",
+          "تأكدي من ملاءمة المواد المقدمة للهدف المحدد للمبادرة.",
+          "شاركي بصدق ودافعية بعيدًا عن الاستعراض أو المظاهر."
+        ],
+        bookSection: null
+      },
+      {
+        id: "we-care",
+        icon: "💚",
+        tag: "الوعي والسلوك البيئي",
+        title: "نعتني بما حولنا",
+        shortDesc: "المحافظة على نظافة وترتيب البيئة المدرسية ونشر رسائل توعوية ملهمة.",
+        sceneName: "خلفية طبيعية: ضباب الجبال وأفق هادئ يبعث على السكينة",
+        bgImage: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=80",
+        idea: "المحافظة على نظافة وترتيب مرافق البيئة المدرسية وتعزيز السلوك البيئي الإيجابي لدى الجميع.",
+        goal: "تنمية الشعور بالمسؤولية الشخصية تجاه المكان، وترسيخ السلوك البيئي المستدام.",
+        importance: "البيئة النظيفة والمرتبة تصنع فرقًا مباشرًا في جودة التعلم والراحة النفسية للجميع، وعندما تتحول العناية بالمكان إلى سلوك يومي تلقائي تصبح المدرسة نموذجًا يُحتذى به في الوعي والنظام.",
+        instructions: [
+          "اختاري مساحة أو ركنًا آمنًا داخل المدرسة بالتنسيق مع المعلمة المشرفة.",
+          "رتّبي المكان ونظّميه، وافرزي المواد القابلة لإعادة التدوير بطريقة آمنة ومنظمة.",
+          "صمّمي أو اكتبي رسالة توعوية واضحة ومختصرة تحث على المحافظة على المكان.",
+          "شاركِي الرسالة التوعوية بأسلوب لطيف ومحفّز لترسيخ السلوك لدى الطالبات."
+        ],
+        tips: [
+          "التزمي بقواعد السلامة والنظافة عند فرز أي مواد أو ترتيب المساحات.",
+          "اجعلي رسالتكِ التوعوية إيجابية ومباشرة وسهلة الفهم والتطبيق.",
+          "كوني قدوة في سلوككِ اليومي داخل الصف والممرات والساحات."
+        ],
+        bookSection: null
+      }
+    ];
+
+    const gridEl = document.getElementById("initiativesGrid");
+    const pillsEl = document.getElementById("switcherPills");
+    const backdropEl = document.getElementById("natureBackdrop");
+    const panelEl = document.getElementById("detailsPanel");
+
+    const panelIconEl = document.getElementById("panelIcon");
+    const panelTitleEl = document.getElementById("panelTitle");
+    const panelSceneEl = document.getElementById("panelScene");
+    const panelIdeaEl = document.getElementById("panelIdea");
+    const panelGoalEl = document.getElementById("panelGoal");
+    const panelImportanceEl = document.getElementById("panelImportance");
+    const panelInstructionsEl = document.getElementById("panelInstructions");
+    const panelTipsEl = document.getElementById("panelTips");
+    const bookSpotlightEl = document.getElementById("bookSpotlight");
+
+    let activeIndex = 0;
+
+    function renderCards() {
+      gridEl.innerHTML = "";
+      pillsEl.innerHTML = "";
+
+      initiatives.forEach((item, index) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `initiative-card ${index === activeIndex ? "active" : ""}`;
+        card.setAttribute("aria-pressed", index === activeIndex ? "true" : "false");
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="card-icon">${item.icon}</div>
+              <span class="card-tag">${item.tag}</span>
+            </div>
+            <h3 style="margin-top: 14px;">${item.title}</h3>
+            <p style="margin-top: 6px;">${item.shortDesc}</p>
+          </div>
+          <div class="card-action">
+            <span>عرض التعليمات والأهمية</span>
+            <span aria-hidden="true">←</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          selectInitiative(index, true);
+        });
+        gridEl.appendChild(card);
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = `pill-btn ${index === activeIndex ? "active" : ""}`;
+        pill.textContent = `${item.icon} ${item.title}`;
+        pill.addEventListener("click", () => {
+          selectInitiative(index, false);
+        });
+        pillsEl.appendChild(pill);
+      });
+    }
+
+    function renderDetails(item) {
+      panelIconEl.textContent = item.icon;
+      panelTitleEl.textContent = item.title;
+      panelSceneEl.textContent = item.sceneName;
+      panelIdeaEl.textContent = item.idea;
+      panelGoalEl.textContent = item.goal;
+      panelImportanceEl.textContent = item.importance;
+
+      panelInstructionsEl.innerHTML = item.instructions
+        .map((step) => `<li><span>${step}</span></li>`)
+        .join("");
+
+      panelTipsEl.innerHTML = item.tips
+        .map((tip) => `<li>${tip}</li>`)
+        .join("");
+
+      if (item.bookSection) {
+        bookSpotlightEl.style.display = "block";
+        bookSpotlightEl.innerHTML = `
+          <div class="book-header">
+            <h3>${item.bookSection.title}</h3>
+            <span class="book-author">${item.bookSection.author}</span>
+          </div>
+          <div class="book-grid">
+            <div class="book-item">
+              <strong>نبذة عن الكتاب</strong>
+              <p>${item.bookSection.summary}</p>
+            </div>
+            <div class="book-item">
+              <strong>لماذا نقرأه؟</strong>
+              <p>${item.bookSection.whyRead}</p>
+            </div>
+            <div class="book-item">
+              <strong>تحدي القراءة والمشاركة</strong>
+              <p>${item.bookSection.challenge}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        bookSpotlightEl.style.display = "none";
+        bookSpotlightEl.innerHTML = "";
+      }
+
+      backdropEl.style.opacity = "0.25";
+      setTimeout(() => {
+        backdropEl.style.backgroundImage = `url('${item.bgImage}')`;
+        backdropEl.style.opacity = "1";
+      }, 180);
+
+      panelEl.style.animation = "none";
+      void panelEl.offsetWidth;
+      panelEl.style.animation = "fadeSlideIn 0.4s ease";
+    }
+
+    function selectInitiative(index, shouldScroll) {
+      activeIndex = index;
+      renderCards();
+      renderDetails(initiatives[index]);
+
+      if (shouldScroll) {
+        panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    document.getElementById("backToTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // التهيئة الأولية
+    backdropEl.style.backgroundImage = `url('${initiatives[0].bgImage}')`;
+    renderCards();
+    renderDetails(initiatives[0]);
+  </script>
+</body>
+</html>
